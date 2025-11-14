@@ -4,7 +4,10 @@ pipeline {
     tools {
         maven 'maven3'
     }
-    
+    environment {
+        userName = 'deepthinker07'
+        imgName = 'bgimg_prod'
+    }
     stages {  
         stage ('cleanWs') {
             steps {
@@ -34,5 +37,10 @@ pipeline {
                 sh 'mvn package'
             }
         }
+        stage ('docker image build') {
+            steps {
+                   sh 'docker build -t $userName/$imgName .'
+        }
     }
+ }
 }
