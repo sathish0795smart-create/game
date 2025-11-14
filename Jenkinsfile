@@ -2,11 +2,21 @@ pipeline {
     agent any
     
     tools {
-        jdk 'jdk17'
         maven 'maven3'
     }
     
-    stages {   
+    stages {  
+        stage ('cleanWs') {
+            steps {
+                cleanWs()
+            }
+        }
+        stage ('git checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/sathish0795smart-create/game.git'
+            }
+        }    
+ 
         stage('Compile') {
             steps {
             sh 'mvn compile'
